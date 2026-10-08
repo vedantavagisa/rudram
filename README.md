@@ -22,25 +22,25 @@ Run the server from the project root:
 
 ### PostgreSQL (time-box: 8 minutes of setup, then stop)
 
-- [ ] Download the EDB installer for the current stable PostgreSQL major version from postgresql.org/download/windows
-- [ ] Run the installer with defaults (port 5432; Stack Builder can be unchecked)
-- [ ] Set the `postgres` superuser password and record it somewhere safe (not in the repo)
-- [ ] Open "SQL Shell (psql)" and log in; confirm the `postgres=#` prompt appears
-- [ ] Create the database: `CREATE DATABASE rudram;`
-- [ ] Confirm it exists with `\l`
-- [ ] Connect with `\c rudram`, then exit with `\q`
-- [ ] (Optional) Create an app user:
-  - [ ] `CREATE USER rudram_app WITH PASSWORD '...';`
-  - [ ] `GRANT ALL PRIVILEGES ON DATABASE rudram TO rudram_app;`
-  - [ ] While connected to `rudram`: `GRANT ALL ON SCHEMA public TO rudram_app;`
+- [x] Download the EDB installer for the current stable PostgreSQL major version from postgresql.org/download/windows
+- [x] Run the installer with defaults (port 5432; Stack Builder can be unchecked)
+- [x] Set the `postgres` superuser password and record it somewhere safe (not in the repo)
+- [x] Open "SQL Shell (psql)" and log in; confirm the `postgres=#` prompt appears
+- [x] Create the database: `CREATE DATABASE rudram;`
+- [x] Confirm it exists with `\l`
+- [x] Connect with `\c rudram`, then exit with `\q`
+- [x] (Optional) Create an app user:
+  - [x] `CREATE USER rudram_app WITH PASSWORD '...';`
+  - [x] `GRANT ALL PRIVILEGES ON DATABASE rudram TO rudram_app;`
+  - [x] While connected to `rudram`: `GRANT ALL ON SCHEMA public TO rudram_app;`
 - [ ] Confirm `pom.xml` has **no** database dependencies (those belong to Phase 2)
 
 If it is not working after the time box (usual causes: port 5432 conflict, Visual C++ redistributable hang), mark it skipped and move on. Phase 1 does not depend on it.
 
 ### Phase 0 wrap-up
 
-- [ ] Update this README to reflect PostgreSQL status (done / skipped)
-- [ ] Commit and push
+- [x] Update this README to reflect PostgreSQL status (done / skipped)
+- [x] Commit and push
 
 ---
 
