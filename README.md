@@ -50,27 +50,27 @@ Goal: a browser page that calls a Spring endpoint and displays the result. No da
 
 ### Backend
 
-- [ ] Check the package name in your main application class (it must match the folder path)
-- [ ] Create `PingController.java` in that package with a `@RestController` and `@GetMapping("/api/ping")` returning `Map.of("status", "ok", "message", "Rudram is alive")`
-- [ ] Run `.\mvnw spring-boot:run`
-- [ ] Open `http://localhost:8080/api/ping` and confirm JSON is returned
+- [x] Check the package name in your main application class (it must match the folder path)
+- [x] Create `PingController.java` in that package with a `@RestController` and `@GetMapping("/api/ping")` returning `Map.of("status", "ok", "message", "Rudram is alive")`
+- [x] Run `.\mvnw spring-boot:run`
+- [x] Open `http://localhost:8080/api/ping` and confirm JSON is returned
 
 ### Frontend
 
-- [ ] Create `src/main/resources/static/index.html`
-- [ ] Add a heading, a "Ping server" button, and a `<pre id="output">` element
-- [ ] Add a script: on button click, `fetch("/api/ping")`, parse with `res.json()`, show the result in the `<pre>`
-- [ ] Restart the server, open `http://localhost:8080/`, click the button, and confirm the JSON appears
+- [x] Create `src/main/resources/static/index.html`
+- [x] Add a heading, a "Ping server" button, and a `<pre id="output">` element
+- [x] Add a script: on button click, `fetch("/api/ping")`, parse with `res.json()`, show the result in the `<pre>`
+- [x] Restart the server, open `http://localhost:8080/`, click the button, and confirm the JSON appears
 
 ### Stretch
 
-- [ ] Display only the `message` field instead of the raw JSON
-- [ ] Show an error message if the fetch fails (wrap in `try/catch`, check `res.ok`)
+- [x] Display only the `message` field instead of the raw JSON
+- [x] Show an error message if the fetch fails (wrap in `try/catch`, check `res.ok`)
 
 ### Phase 1 wrap-up
 
-- [ ] Commit and push (`git add .`, `git commit -m "Phase 1: ping endpoint and static page"`, `git push`)
-- [ ] Update this README with what was completed
+- [x] Commit and push (`git add .`, `git commit -m "Phase 1: ping endpoint and static page"`, `git push`)
+- [x] Update this README with what was completed
 
 ---
 
