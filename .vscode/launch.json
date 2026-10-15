@@ -5,6 +5,13 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "type": "java",
+            "name": "RudramApplication",
+            "request": "launch",
+            "mainClass": "rudram.RudramApplication",
+            "projectName": "rudram"
+        },
+        {
             "type": "editor-browser",
             "request": "launch",
             "name": "Open index.html",
