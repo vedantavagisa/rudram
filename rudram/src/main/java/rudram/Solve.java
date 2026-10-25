@@ -4,6 +4,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.time.Instant;
 
@@ -24,10 +25,6 @@ public class Solve {
 
     public Instant getCreatedAt() {
         return createdAt;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
     }
 
     private Integer timeMs;
