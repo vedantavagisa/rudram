@@ -10,12 +10,20 @@ import java.time.Instant;
 @Entity //marks the class as a type that JPA maps to database records.
 public class Solve {
 
-    public Long getId() {
-        return id;
+    public Solve() {
+
     }
 
-    public void setID() {
-        this.id = null;
+    public Integer getTimeMs() {
+        return timeMs;
+    }
+
+    public String getScramble() {
+        return scramble;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
     }
 
     public void setId(Long id) {
@@ -27,4 +35,8 @@ public class Solve {
     private Instant createdAt;
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    public Long getId() {
+        return id;
+    }
 }
