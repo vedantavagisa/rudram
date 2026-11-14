@@ -79,11 +79,11 @@ Goal: Spring talks to the `rudram` database, and one entity can be saved and rea
 
 ### Setup
 
-- [ ] Confirm the `rudram` database exists and you can log in with `psql`
-- [ ] Add the Spring Data JPA and PostgreSQL driver dependencies to `pom.xml`
-- [ ] Put credentials in environment variables or an untracked `application-local.properties` (add it to `.gitignore`). **Never commit passwords; the repo is public.**
-- [ ] Configure the datasource (URL, username, password) from those external values
-- [ ] Start the server and confirm it connects without errors
+- [x] Confirm the `rudram` database exists and you can log in with `psql`
+- [x] Add the Spring Data JPA and PostgreSQL driver dependencies to `pom.xml`
+- [x] Put credentials in environment variables or an untracked `application-local.properties` (add it to `.gitignore`). **Never commit passwords; the repo is public.**
+- [x] Configure the datasource (URL, username, password) from those external values
+- [x] Start the server and confirm it connects without errors
 
 ### First entity
 

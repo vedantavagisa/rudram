@@ -1,16 +1,23 @@
 package rudram;
 
+import java.time.Instant;
+
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import org.springframework.data.jpa.repository.JpaRepository;
-
-import java.time.Instant;
 
 @Entity //marks the class as a type that JPA maps to database records.
 public class Solve {
 
+    public enum Penalty {
+        NONE,
+        PLUS_TWO,
+        DNF
+    }
+    
     public Solve() {
 
     }
@@ -27,6 +34,12 @@ public class Solve {
         return createdAt;
     }
 
+    @Enumerated(EnumType.STRING)
+    public Penalty getPenalty() {
+        return penalty;
+    }
+
+    private Penalty penalty;
     private Integer timeMs;
     private String scramble;
     private Instant createdAt;
