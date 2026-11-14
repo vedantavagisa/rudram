@@ -87,18 +87,18 @@ Goal: Spring talks to the `rudram` database, and one entity can be saved and rea
 
 ### First entity
 
-- [ ] Create a `Solve` entity (id, time in milliseconds, scramble, penalty, created-at timestamp)
-- [ ] Create a `SolveRepository` extending `JpaRepository`
-- [ ] Decide how the schema is managed for now (e.g. `spring.jpa.hibernate.ddl-auto=update`) and note the trade-off in the Notes section
-- [ ] Temporarily save one solve on startup or through a throwaway endpoint
-- [ ] Confirm the row exists using `psql` (`SELECT * FROM solve;`)
-- [ ] Add a `GET` endpoint that returns all solves as JSON and check it in the browser
+- [x] Create a `Solve` entity (id, time in milliseconds, scramble, penalty, created-at timestamp)
+- [x] Create a `SolveRepository` extending `JpaRepository`
+- [x] Decide how the schema is managed for now (e.g. `spring.jpa.hibernate.ddl-auto=update`) and note the trade-off in the Notes section
+- [x] Temporarily save one solve on startup or through a throwaway endpoint
+- [x] Confirm the row exists using `psql` (`SELECT * FROM solve;`)
+- [x] Add a `GET` endpoint that returns all solves as JSON and check it in the browser
 
 ### Phase 2 wrap-up
 
-- [ ] Confirm no secrets are tracked by git (`git status`, check `.gitignore`)
-- [ ] Commit and push
-- [ ] Update this README with what was completed
+- [x] Confirm no secrets are tracked by git (`git status`, check `.gitignore`)
+- [x] Commit and push
+- [x] Update this README with what was completed
 
 ---
 
