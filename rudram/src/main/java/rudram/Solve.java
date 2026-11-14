@@ -35,11 +35,11 @@ public class Solve {
     }
 
     @Enumerated(EnumType.STRING)
+    private Penalty penalty;
     public Penalty getPenalty() {
         return penalty;
     }
 
-    private Penalty penalty;
     private Integer timeMs;
     private String scramble;
     private Instant createdAt;
