@@ -1,18 +1,38 @@
 # Rudram
 
-A speedcubing timer web app. Backend: Spring Boot (Java 25, Maven). Database: PostgreSQL (from Phase 2). Frontend: vanilla HTML/CSS/JS.
+A speedcubing timer web app. 
+Backend: Java 27, Spring Boot 4.1.1, Maven.
+Database: PostgreSQL 19.
+Frontend: Vanilla HTML, CSS, and JavaScript.
 
-Run the server from the project root:
+The Git repository root contains the Maven project in the nested `rudram/` directory.
 
-```powershell
-.\mvnw spring-boot:run
+**Run locally (macOS / Linux):**
+
+From the Git repository root:
+
+```bash
+cd rudram
+SPRING_PROFILES_ACTIVE=local ./mvnw spring-boot:run
 ```
+
+The `local` profile loads `application-local.properties`, which contains local database configuration. This file is intentionally excluded from Git.
+
+The application runs at `http://localhost:8080`.
+
+To stop the server, press `Ctrl+C` in the Terminal window.
 
 ---
 
 ## Phase 0: Environment and tooling
 
-- [x] Java installed (OpenJDK 25.0.3, Temurin LTS)
+> **Setup note:** The initial PostgreSQL installation and configuration
+> for Phase 0 were completed on Windows. Development after Phase 2 is performed
+> on macOS; see the local startup instructions above.
+
+- [x] Java installed (originally OpenJDK 25.0.3 on Windows)
+> **Current development environment:** OpenJDK 27.0.1.1, with
+> the Maven project configured for Java 27.
 - [x] Spring Boot project generated (Maven, Java 25, Spring Boot 4.1.1, Spring Web only)
 - [x] Maven wrapper works (`.\mvnw spring-boot:run`)
 - [x] Git repo initialized and connected to GitHub (`vedantavagisa/rudram`)
@@ -32,7 +52,6 @@ Run the server from the project root:
   - [x] `CREATE USER rudram_app WITH PASSWORD '...';`
   - [x] `GRANT ALL PRIVILEGES ON DATABASE rudram TO rudram_app;`
   - [x] While connected to `rudram`: `GRANT ALL ON SCHEMA public TO rudram_app;`
-- [x] Confirm `pom.xml` has **no** database dependencies (those belong to Phase 2)
 
 If it is not working after the time box (usual causes: port 5432 conflict, Visual C++ redistributable hang), mark it skipped and move on. Phase 1 does not depend on it.
 
@@ -96,20 +115,38 @@ Goal: Spring talks to the `rudram` database, and one entity can be saved and rea
 
 ### Phase 2 wrap-up
 
-- [x] Confirm no secrets are tracked by git (`git status`, check `.gitignore`)
+- [x] Verify local credentials are excluded from Git and perform a targeted secret check against tracked files and Git history
 - [x] Commit and push
 - [x] Update this README with what was completed
 
+### Phase 2 implementation notes
+
+- **Entity:** `Solve`, containing `id`, `timeMs`, `scramble`, `penalty`, and `createdAt`.
+- **Persistence:** Spring Data JPA with Hibernate and PostgreSQL.
+- **Repository:** `SolveRepository` extends `JpaRepository<Solve, Long>`.
+- **API:** `GET /api/solves` retrieves persisted solves as JSON.
+- **Penalty enum:** Uses `@Enumerated(EnumType.STRING)` with `NONE`, `PLUS_TWO`, and `DNF`.
+- **Schema management:** `spring.jpa.hibernate.ddl-auto=update`. Convenient during development, but not a replacement for database migrations.
+- **Local configuration:** `application-local.properties` contains local configuration and is ignored by Git. Activate it using `SPRING_PROFILES_ACTIVE=local`.
+- **Verification:** Three varied solve records were inserted into PostgreSQL, retrieved through the REST endpoint, and verified to persist across application restarts.
 ---
 
 ## Phase 3: Full CRUD (backend)
 
 Goal: a complete, tested REST API for solves and sessions. Test it with a tool (browser, `curl`, or Postman/Insomnia) before touching the frontend.
 
+### Preliminary
+
+- [ ] Inspect the existing Solve entity and API response structure.
+- [ ] Design request and response DTOs.
+- [ ] Introduce a service layer between the controller and repository.
+- [ ] Implement and test POST /api/solves.
+
+
 ### Solve endpoints
 
 - [ ] `POST /api/solves` creates a solve
-- [ ] `GET /api/solves` lists solves
+- [x] `GET /api/solves` lists solves
 - [ ] `GET /api/solves/{id}` returns one solve (404 if missing)
 - [ ] `PUT /api/solves/{id}` updates a solve (e.g. penalty, notes)
 - [ ] `DELETE /api/solves/{id}` deletes a solve
@@ -251,5 +288,8 @@ Phase 7 (Sanskrit notation mapping and any schema changes it needs) does not sta
 
 ## Notes
 
-- Repo currently lives under OneDrive. If you see odd Maven or git file-lock errors, move it outside OneDrive.
-- Docker can be added later; it does not conflict with a native PostgreSQL install, but both want port 5432, so stop one before running the other.
+- **Repository location:** `Documents/GitHub/rudram` (Git repository root).
+- **Maven project:** Nested in `Documents/GitHub/rudram/rudram`.
+- **Local configuration:** `application-local.properties` is intentionally excluded from Git.
+- **Database schema:** Hibernate currently uses `ddl-auto=update` for development. Database migrations should be considered before production.
+- **Docker:** Docker can be added later; it does not inherently conflict with native PostgreSQL, but both installations cannot simultaneously bind to the same port (5432) on the same network interface.
