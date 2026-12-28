@@ -8,15 +8,14 @@ import java.util.List;
 @RestController
 public class SolveController {
 
+    private final SolveService service;
+
+    public SolveController(SolveService service) {
+        this.service = service;
+    }
+
     @GetMapping("/api/solves")
-    public List<Solve> getEverything(){
-        return repository.findAll();
+    public List<Solve> getAllSolves() {
+        return service.getAllSolves();
     }
-
-
-    public SolveController(SolveRepository obj) {
-        this.repository = obj;
-    }
-
-    private final SolveRepository repository;
 }
